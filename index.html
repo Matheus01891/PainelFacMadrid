@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel MADRID | Gestão Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <linkcdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* --- PALETA DE CORES E VARIÁVEIS --- */
+        :root {
+            --primary: #8a2be2;
+            --primary-glow: rgba(138, 43, 226, 0.5);
+            --secondary: #a95eff;
+            --bg-dark: #09090b;
+            --card-bg: #121214;
+            --text-light: #ffffff;
+            --text-dim: #a1a1aa;
+            --success: #00ff9d;
+            --danger: #ff4757;
+        }
+
+        /* --- GERAL --- */
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top, rgba(138, 43, 226, 0.15), transparent 40%);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-bottom: 30px;
+        }
+
+        /* --- HEADER MODERNIZADO --- */
+        header {
+            width: 100%;
+            padding: 25px 0;
+            text-align: center;
+            background: transparent;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 800;
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+        h1 span { color: var(--primary); }
+        .subtitle { color: var(--text-dim); font-size: 0.9em; margin-top: 5px; }
+
+        /* --- NAVEGAÇÃO (ABAS) --- */
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px -5px rgba(0,0,0,0.5);
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            padding: 12px 25px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn i { font-size: 1.1em; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* --- CARDS PRINCIPAIS --- */
+        .main-card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 480px;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+        
+        .content-area { display: none; animation: slideUp 0.4s ease forwards; }
+        .content-area.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h3 { margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; font-weight: 600; }
+
+        /* --- INPUTS COM ÍCONES --- */
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.9em; font-weight: 600; }
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 15px 15px 45px; /* Espaço para o ícone */
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-light);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            outline: none;
+            background: rgba(138, 43, 226, 0.05);
+        }
+        /* Estilo para os grupos do select */
+        optgroup { color: var(--primary); background: var(--card-bg); font-weight: 800; }
+        option { color: var(--text-light); background: var(--card-bg); font-weight: 500; padding: 10px; }
+
+
+        /* --- BOTÕES --- */
+        .btn-calc {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-dim);
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn-calc:hover { background: rgba(255,255,255,0.1); color: white; border-color: var(--primary); }
+
+        .btn-register {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px -5px var(--primary-glow);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -5px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        /* --- RESULTADOS DIGITAL --- */
+        .result-box {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .result-box::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+        .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95em; }
+        .result-item strong { font-weight: 600; color: var(--text-dim); }
+        .money { color: var(--success); font-weight: 700; text-shadow: 0 0 10px rgba(0, 255, 157, 0.3); }
+        .loss { color: var(--danger); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MADRID <span>🇪🇸</span></h1>
+        <div class="subtitle">PAINEL DE GESTÃO INTEGRADO V6</div>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab('farm')"><i class="fa-solid fa-gem"></i> Cristal</button>
+        <button class="tab-btn" onclick="openTab('desmanche')"><i class="fa-solid fa-wrench"></i> Desmanche</button>
+    </div>
+
+    <div class="main-card" style="margin-bottom: 20px; padding: 20px;">
+        <div class="input-wrapper">
+            <i class="fa-solid fa-user-ninja"></i>
+            <input type="text" id="memberID" placeholder="Sua Identidade (Ex: Theus | 00)">
+        </div>
+    </div>
+
+    <div id="farm" class="main-card content-area active">
+        <h3><i class="fa-solid fa-flask label-icon"></i> Produção de Meta</h3>
+        <div class="input-group">
+            <label>Qual tipo de venda?</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-list"></i>
+                <select id="farmType">
+                    <optgroup label="CRISTAL (USO)">
+                        <option value="2400">Sem Parceria (R$ 2.400)</option>
+                        <option value="2000">Com Parceria (R$ 2.000)</option>
+                    </optgroup>
+                    <optgroup label="CRISTAL 2 (VENDA)">
+                        <option value="3000">Sem Parceria (R$ 3.000)</option>
+                        <option value="2000">Com Parceria (R$ 2.000)</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Quantidade (Unidades):</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-box-open"></i>
+                <input type="number" id="farmQtd" placeholder="Ex: 100">
+            </div>
+        </div>
+        
+        <button class="btn-calc" onclick="calcularFarm()"><i class="fa-solid fa-calculator"></i> Calcular Valores</button>
+
+        <div id="resFarm" class="result-box">
+            <div class="result-item"><strong>Valor Bruto:</strong> <span id="fTotal">R$ 0,00</span></div>
+            <div class="result-item"><strong>Caixa Fac (20%):</strong> <span id="fTaxa" class="loss">R$ 0,00</span></div>
+            <div style="margin: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"></div>
+            <div class="result-item" style="font-size: 1.1em;"><strong>SEU LUCRO:</strong> <span id="fLucro" class="money">R$ 0,00</span></div>
+        </div>
+
+        <button class="btn-register" onclick="registrarFarm()"><i class="fa-solid fa-paper-plane"></i> CONFIRMAR ENVIO</button>
+    </div>
+
+    <div id="desmanche" class="main-card content-area">
+        <h3><i class="fa-solid fa-car-burst label-icon"></i> Desmanche de Veículos</h3>
+        <div class="input-group">
+            <label>Modelo do Veículo (Opcional):</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-car"></i>
+                <input type="text" id="carModel" placeholder="Ex: Nissan GTR">
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Valor Total Obtido:</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <input type="number" id="chopValue" placeholder="Valor total recebido">
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Situação da Parceria:</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-handshake"></i>
+                <select id="chopRate">
+                    <option value="30">Sem Parceria (Taxa 30%)</option>
+                    <option value="20">Com Parceria (Taxa 20%)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-calc" onclick="calcularDesmanche()"><i class="fa-solid fa-calculator"></i> Calcular Divisão</button>
+
+        <div id="resChop" class="result-box">
+            <div class="result-item"><strong>Pagar p/ Facção:</strong> <span id="cFac" class="loss">R$ 0,00</span></div>
+             <div style="margin: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"></div>
+            <div class="result-item" style="font-size: 1.1em;"><strong>SEU LUCRO:</strong> <span id="cMember" class="money">R$ 0,00</span></div>
+        </div>
+
+        <button class="btn-register" onclick="registrarDesmanche()"><i class="fa-solid fa-paper-plane"></i> CONFIRMAR ENVIO</button>
+    </div>
+
+    <script type="module">
+        // --- CONFIGURAÇÃO ---
+        const DISCORD_WEBHOOK_URL = "SUA_URL_DO_WEBHOOK_AQUI"; 
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY",
+            authDomain: "SEU_PROJECT.firebaseapp.com",
+            projectId: "SEU_PROJECT_ID",
+            storageBucket: "SEU_PROJECT.appspot.com",
+            messagingSenderId: "NUMEROS",
+            appId: "SEU_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- FUNÇÕES GERAIS ---
+        function formatMoney(val) { return val.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}); }
+
+        async function sendToDiscord(titulo, mensagem, cor) {
+            if (DISCORD_WEBHOOK_URL.includes("SUA_URL")) return console.log("Sem Webhook configurado.");
+            
+            fetch(DISCORD_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: "MADRID System",
+                    avatar_url: "https://i.imgur.com/HuTLqQn.png", // Ícone genérico de hacker roxo (opcional)
+                    embeds: [{ title: titulo, description: mensagem, color: cor, footer: { text: "Gestão 00 • Madrid" }, timestamp: new Date() }]
+                })
+            });
+        }
+
+        // --- LÓGICA CRISTAL ---
+        window.dadosFarm = {};
+        window.calcularFarm = function() {
+            const select = document.getElementById('farmType');
+            const nomeItem = select.options[select.selectedIndex].text;
+            const preco = parseFloat(select.value);
+            const qtd = parseFloat(document.getElementById('farmQtd').value);
+            
+            if(!qtd) return alert("Digite a quantidade!");
+
+            const total = preco * qtd;
+            const taxa = total * 0.20; 
+            const lucro = total - taxa;
+
+            window.dadosFarm = { nomeItem, qtd, total, taxa, lucro };
+
+            document.getElementById('fTotal').innerText = formatMoney(total);
+            document.getElementById('fTaxa').innerText = formatMoney(taxa);
+            document.getElementById('fLucro').innerText = formatMoney(lucro);
+            document.getElementById('resFarm').style.display = 'block';
+        }
+
+        window.registrarFarm = async function() {
+            const nome = document.getElementById('memberID').value;
+            if(!nome || !window.dadosFarm.total) return alert("Preencha nome e calcule primeiro!");
+
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...'; btn.disabled = true;
+
+            try {
+                await addDoc(collection(db, "logs_farm"), { ...window.dadosFarm, membro: nome, data: serverTimestamp() });
+                
+                const msg = `👤 **Membro:** ${nome}\n💎 **Tipo:** ${window.dadosFarm.nomeItem}\n📦 **Qtd:** ${window.dadosFarm.qtd}\n💰 **Total Venda:** ${formatMoney(window.dadosFarm.total)}\n💵 **Lucro Membro:** ${formatMoney(window.dadosFarm.lucro)}`;
+                sendToDiscord("💎 CRISTAL VENDIDO", msg, 9055202); // Roxo
+                
+                alert("✅ Farm registrado!");
+                document.getElementById('resFarm').style.display = 'none';
+            } catch (e) { alert("Erro: " + e.message); }
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> CONFIRMAR ENVIO'; btn.disabled = false;
+        }
+
+        // --- LÓGICA DESMANCHE ---
+        window.dadosChop = {};
+        window.calcularDesmanche = function() {
+            const modelo = document.getElementById('carModel').value || "Não informado";
+            const valorTotal = parseFloat(document.getElementById('chopValue').value);
+            const taxaPorcentagem = parseFloat(document.getElementById('chopRate').value);
+
+            if(!valorTotal) return alert("Digite o valor total obtido!");
+
+            const facCut = valorTotal * (taxaPorcentagem / 100);
+            const memberCut = valorTotal - facCut;
+
+            window.dadosChop = { modelo, valorTotal, facCut, memberCut, taxaPorcentagem };
+
+            document.getElementById('cFac').innerText = formatMoney(facCut) + ` (${taxaPorcentagem}%)`;
+            document.getElementById('cMember').innerText = formatMoney(memberCut);
+            document.getElementById('resChop').style.display = 'block';
+        }
+
+        window.registrarDesmanche = async function() {
+            const nome = document.getElementById('memberID').value;
+            if(!nome || !window.dadosChop.valorTotal) return alert("Preencha nome e calcule primeiro!");
+            
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...'; btn.disabled = true;
+
+            try {
+                await addDoc(collection(db, "logs_desmanche"), { ...window.dadosChop, membro: nome, data: serverTimestamp() });
+
+                const msg = `👤 **Membro:** ${nome}\n🚗 **Veículo:** ${window.dadosChop.modelo}\n💵 **Total:** ${formatMoney(window.dadosChop.valorTotal)}\n📉 **Taxa Fac:** ${formatMoney(window.dadosChop.facCut)} (${window.dadosChop.taxaPorcentagem}%)`;
+                sendToDiscord("🔧 DESMANCHE FINALIZADO", msg, 15548997); // Vermelho/Laranja
+
+                alert("✅ Desmanche registrado!");
+                document.getElementById('resChop').style.display = 'none';
+            } catch (e) { alert("Erro: " + e.message); }
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> CONFIRMAR ENVIO'; btn.disabled = false;
+        }
+    </script>
+
+    <script>
+        // SCRIPT VISUAL DE ABAS
+        function openTab(tabName) {
+            document.querySelectorAll('.content-area').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
